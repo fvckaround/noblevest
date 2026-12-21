@@ -22,8 +22,8 @@ export async function POST(req) {
   const amt = Number(amount);
   const plan = await Plan.findOne({ _id: planId, active: true });
   if (!plan) return fail("Plan not found");
-  if (!amt || amt < plan.minAmount || amt > plan.maxAmount)
-    return fail(`Amount must be between $${plan.minAmount} and $${plan.maxAmount} for this plan`);
+  if (!amt || amt < plan.minAmount || (plan.maxAmount > 0 && amt > plan.maxAmount))
+    return fail(plan.maxAmount > 0 ? `Amount must be between $${plan.minAmount} and $${plan.maxAmount} for this plan` : `Minimum amount for this plan is $${plan.minAmount}`);
 
   const debited = await User.findOneAndUpdate(
     { _id: user._id, balance: { $gte: amt } },

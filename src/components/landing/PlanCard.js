@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 export default function PlanCard({ plan, highlight }) {
   const total = (plan.dailyRate * plan.durationDays).toFixed(1);
   const items = [
-    `$${plan.minAmount.toLocaleString()} - $${plan.maxAmount.toLocaleString()} investment`,
+    plan.maxAmount > 0 ? `$${plan.minAmount.toLocaleString()} - $${plan.maxAmount.toLocaleString()} investment` : `$${plan.minAmount.toLocaleString()}+ investment`,
     `${plan.dailyRate}% daily return`,
     `${plan.durationDays}-day duration`,
     `${total}% total return`,

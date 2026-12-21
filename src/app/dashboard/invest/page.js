@@ -46,7 +46,7 @@ export default function InvestPage() {
           <button key={p._id} onClick={() => { setSel(p); setMsg({ type: "", text: "" }); }} className={`card p-6 text-left transition hover:-translate-y-1 ${sel?._id === p._id ? "!border-blue-500 ring-2 ring-blue-500/30" : ""}`}>
             <h3 className="text-lg font-extrabold text-ink-900">{p.name}</h3>
             <p className="mt-3 text-4xl font-extrabold text-blue-600">{p.dailyRate}%<span className="text-base font-semibold text-slate-500"> / day</span></p>
-            <p className="mt-3 text-sm text-slate-600">{money(p.minAmount)} - {money(p.maxAmount)}</p>
+            <p className="mt-3 text-sm text-slate-600">{p.maxAmount > 0 ? `${money(p.minAmount)} - ${money(p.maxAmount)}` : `${money(p.minAmount)}+`}</p>
             <p className="text-sm text-slate-600">{p.durationDays} days &middot; {(p.dailyRate * p.durationDays).toFixed(1)}% total</p>
           </button>
         ))}
@@ -55,7 +55,7 @@ export default function InvestPage() {
       {sel && (
         <form onSubmit={submit} className="card max-w-lg space-y-4 p-6">
           <h2 className="font-bold text-ink-900">Invest in {sel.name}</h2>
-          <div><label className="label">Amount (USD)</label><input type="number" required min={sel.minAmount} max={sel.maxAmount} step="any" className="input" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={`${sel.minAmount} - ${sel.maxAmount}`} /></div>
+          <div><label className="label">Amount (USD)</label><input type="number" required min={sel.minAmount} max={sel.maxAmount > 0 ? sel.maxAmount : undefined} step="any" className="input" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={sel.maxAmount > 0 ? `${sel.minAmount} - ${sel.maxAmount}` : `${sel.minAmount}+`} /></div>
           {expected > 0 && <p className="rounded-xl bg-blue-50 p-3 text-sm text-blue-700">Expected profit: <b>{money(expected)}</b> &middot; Total return: <b>{money(Number(amount) + expected)}</b> after {sel.durationDays} days</p>}
           <div className="flex gap-3">
             <button disabled={busy} className="btn-primary flex-1">{busy ? "Processing..." : "Confirm investment"}</button>
