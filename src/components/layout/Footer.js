@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import Logo from "@/components/ui/Logo";
+
+const WA = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447947173257").replace(/\D/g, "");
 
 export default function Footer() {
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@noblevest.com";
@@ -14,6 +16,9 @@ export default function Footer() {
           </p>
           <a href={`mailto:${email}`} className="mt-5 inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
             <Mail size={16} /> {email}
+          </a>
+          <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
+            <MessageCircle size={16} /> WhatsApp: +{WA.replace(/^(\d{2})(\d{4})(\d+)$/, "$1 $2 $3")}
           </a>
         </div>
         <div>

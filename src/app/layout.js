@@ -1,5 +1,6 @@
 import "./globals.css";
 import Translator from "@/components/ui/Translator";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 
 export const metadata = {
   title: "NobleVest - Smart Crypto Investment Platform",
@@ -13,6 +14,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Translator />
+        <WhatsAppButton />
         {smartsupp ? (
           <script
             dangerouslySetInnerHTML={{
