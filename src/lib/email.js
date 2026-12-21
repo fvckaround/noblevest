@@ -116,6 +116,13 @@ export const sendMaturedEmail = (to, name, inv) =>
     html: layout("Investment completed", `<p>Hi ${name},</p><p>Your <b>${inv.planName}</b> investment matured. <b>${usd(inv.amount + inv.profit)}</b> (capital + profit) has been added to your balance.</p>`, { label: "View dashboard", url: "/dashboard" }),
   });
 
+export const sendNoticeEmail = (to, name, title, message, cta = { label: "View dashboard", url: "/dashboard" }) =>
+  sendEmail({
+    to,
+    subject: title,
+    html: layout(title, `<p>Hi ${name},</p><p>${message}</p>`, cta),
+  });
+
 /* ---------- admin alerts ---------- */
 export const sendAdminAlert = (subject, bodyHtml, link = "/admin") => {
   const to = process.env.ADMIN_EMAIL;

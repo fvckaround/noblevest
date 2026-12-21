@@ -1,7 +1,7 @@
 import dbConnect from "@/lib/db";
 import User from "@/lib/models/User";
 import { json, genOtp } from "@/lib/api";
-import { sendOtpEmail } from "@/lib/email";
+import { sendOtpEmail, sendAdminAlert } from "@/lib/email";
 
 export async function POST(req) {
   try {
@@ -13,6 +13,7 @@ export async function POST(req) {
       user.otpExpires = new Date(Date.now() + 10 * 60 * 1000);
       await user.save();
       await sendOtpEmail(user.email, user.fullName, user.otpCode, "reset");
+      await sendAdminAlert("Password reset requested", `<p><b>${user.fullName}</b> (${user.email}) requested a password reset code.</p>`, "/admin/users");
     }
   } catch (e) {
     console.error(e);

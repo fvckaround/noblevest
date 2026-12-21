@@ -44,7 +44,7 @@ export async function POST(req) {
   });
   await Transaction.create({ user: user._id, type: "investment", amount: amt, status: "completed", description: `${plan.name} plan investment`, ref: String(inv._id) });
   await createNotification(user._id, "Investment started", `$${amt.toFixed(2)} invested in ${plan.name}.`, "success");
-  sendInvestmentEmail(user.email, user.fullName, inv);
-  sendAdminAlert("New investment", `<p><b>${user.fullName}</b> (${user.email}) invested <b>$${amt.toFixed(2)}</b> in the <b>${plan.name}</b> plan.</p>`, "/admin/investments");
+  await sendInvestmentEmail(user.email, user.fullName, inv);
+  await sendAdminAlert("New investment", `<p><b>${user.fullName}</b> (${user.email}) invested <b>$${amt.toFixed(2)}</b> in the <b>${plan.name}</b> plan.</p>`, "/admin/investments");
   return json({ ok: true, investment: inv });
 }

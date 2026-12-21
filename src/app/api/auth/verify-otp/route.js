@@ -4,7 +4,7 @@ import User from "@/lib/models/User";
 import { fail } from "@/lib/api";
 import { signToken, cookieOptions, USER_COOKIE } from "@/lib/jwt";
 import { sendWelcomeEmail, sendAdminAlert } from "@/lib/email";
-import { createNotification } from "@/lib/notify";
+import { createNotification, notifyReferrerOfSignup } from "@/lib/notify";
 
 export async function POST(req) {
   try {
@@ -22,8 +22,9 @@ export async function POST(req) {
     await user.save();
 
     if (firstTime) {
-      sendWelcomeEmail(user.email, user.fullName);
-      sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just verified their account.${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
+      await sendWelcomeEmail(user.email, user.fullName);
+      await sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just verified their account.${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
+      await notifyReferrerOfSignup(user);
       await createNotification(user._id, "Welcome to NobleVest", "Your account is ready. Make your first deposit to get started.", "success");
     }
 

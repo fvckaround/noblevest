@@ -2,7 +2,7 @@ import User from "@/lib/models/User";
 import Investment from "@/lib/models/Investment";
 import Transaction from "@/lib/models/Transaction";
 import { createNotification } from "@/lib/notify";
-import { sendMaturedEmail } from "@/lib/email";
+import { sendMaturedEmail, sendAdminAlert } from "@/lib/email";
 
 // Pays out matured investments (capital + profit). Safe to call often.
 export async function settleInvestments(filter = {}) {
@@ -24,6 +24,9 @@ export async function settleInvestments(filter = {}) {
       ref: String(inv._id),
     });
     await createNotification(inv.user, "Investment matured", `${inv.planName}: $${(inv.amount + inv.profit).toFixed(2)} returned to your balance.`, "success");
-    if (user) sendMaturedEmail(user.email, user.fullName, inv);
+    if (user) {
+      await sendMaturedEmail(user.email, user.fullName, inv);
+      await sendAdminAlert("Investment matured", `<p><b>${user.fullName}</b> (${user.email})'s <b>${inv.planName}</b> investment matured. $${(inv.amount + inv.profit).toFixed(2)} was credited to their balance.</p>`, "/admin/investments");
+    }
   }
 }

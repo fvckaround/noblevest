@@ -4,7 +4,7 @@ import dbConnect from "@/lib/db";
 import User from "@/lib/models/User";
 import { fail, genOtp, adminEmail } from "@/lib/api";
 import { signToken, cookieOptions, USER_COOKIE } from "@/lib/jwt";
-import { sendOtpEmail } from "@/lib/email";
+import { sendOtpEmail, sendAdminAlert } from "@/lib/email";
 
 export async function POST(req) {
   try {
@@ -31,6 +31,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "Please verify your email first", needsVerify: true, email: user.email }, { status: 403 });
     }
 
+    await sendAdminAlert("User login", `<p><b>${user.fullName}</b> (${user.email}) just signed in.</p>`, "/admin/users");
     const token = await signToken({ sub: String(user._id), email: user.email, role: "user" });
     const res = NextResponse.json({ ok: true });
     res.cookies.set(USER_COOKIE, token, cookieOptions());

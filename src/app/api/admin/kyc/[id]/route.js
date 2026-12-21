@@ -20,6 +20,6 @@ export async function PATCH(req, { params }) {
     await createNotification(user._id, "KYC rejected", user.kycRejectedReason, "warning");
   } else return fail("Invalid action");
   await user.save();
-  sendKycStatusEmail(user.email, user.fullName, user.kycStatus, user.kycRejectedReason);
+  await sendKycStatusEmail(user.email, user.fullName, user.kycStatus, user.kycRejectedReason);
   return json({ ok: true });
 }

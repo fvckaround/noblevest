@@ -25,6 +25,6 @@ export async function PATCH(req, { params }) {
     await User.updateOne({ _id: w.user }, { $inc: { balance: w.amount } }); // refund held funds
     await createNotification(w.user, "Withdrawal rejected", `$${w.amount.toFixed(2)} was returned to your balance.${note ? " " + note : ""}`, "warning");
   }
-  if (user) sendWithdrawalStatusEmail(user.email, user.fullName, w, status);
+  if (user) await sendWithdrawalStatusEmail(user.email, user.fullName, w, status);
   return json({ ok: true });
 }

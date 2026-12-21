@@ -4,7 +4,7 @@ import User from "@/lib/models/User";
 import { NextResponse } from "next/server";
 import { json, fail, genOtp, genRefCode, adminEmail } from "@/lib/api";
 import { sendOtpEmail, sendWelcomeEmail, sendAdminAlert } from "@/lib/email";
-import { createNotification } from "@/lib/notify";
+import { createNotification, notifyReferrerOfSignup } from "@/lib/notify";
 import { signToken, cookieOptions, USER_COOKIE } from "@/lib/jwt";
 
 // Set REQUIRE_OTP=true in .env.local to turn email verification back on.
@@ -64,8 +64,9 @@ export async function POST(req) {
     }
 
     // OTP disabled: account is active immediately and the user is signed in
-    sendWelcomeEmail(user.email, user.fullName);
-    sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just registered.${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
+    await sendWelcomeEmail(user.email, user.fullName);
+    await sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just registered.${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
+    await notifyReferrerOfSignup(user);
     await createNotification(user._id, "Welcome to NobleVest", "Your account is ready. Make your first deposit to get started.", "success");
     const token = await signToken({ sub: String(user._id), email: user.email, role: "user" });
     const res = NextResponse.json({ ok: true, verified: true });

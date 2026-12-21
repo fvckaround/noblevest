@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/db";
 import User from "@/lib/models/User";
 import { json, fail } from "@/lib/api";
+import { sendNoticeEmail, sendAdminAlert } from "@/lib/email";
 
 export async function POST(req) {
   try {
@@ -16,6 +17,8 @@ export async function POST(req) {
     user.otpExpires = undefined;
     user.emailVerified = true;
     await user.save();
+    await sendNoticeEmail(user.email, user.fullName, "Your password was changed", "Your NobleVest password was just reset. If this was not you, contact support right away.", { label: "Sign in", url: "/login" });
+    await sendAdminAlert("Password reset completed", `<p><b>${user.fullName}</b> (${user.email}) reset their password.</p>`, "/admin/users");
     return json({ ok: true });
   } catch (e) {
     return fail("Reset failed", 500);

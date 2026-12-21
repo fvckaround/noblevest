@@ -1,6 +1,6 @@
 import { json, fail, requireUser } from "@/lib/api";
 import { createNotification } from "@/lib/notify";
-import { sendAdminAlert } from "@/lib/email";
+import { sendAdminAlert, sendNoticeEmail } from "@/lib/email";
 
 export async function POST(req) {
   const { user, error } = await requireUser();
@@ -19,6 +19,7 @@ export async function POST(req) {
   user.kycRejectedReason = "";
   await user.save();
   await createNotification(user._id, "KYC submitted", "Your documents are under review.", "info");
-  sendAdminAlert("New KYC submission", `<p><b>${user.fullName}</b> (${user.email}) submitted a <b>${user.kycDocType}</b> for verification.</p>`, "/admin/kyc");
+  await sendNoticeEmail(user.email, user.fullName, "KYC documents received", "We received your identity documents. They are under review and we will email you once the review is complete.", { label: "Open profile", url: "/dashboard/profile" });
+  await sendAdminAlert("New KYC submission", `<p><b>${user.fullName}</b> (${user.email}) submitted a <b>${user.kycDocType}</b> for verification.</p>`, "/admin/kyc");
   return json({ ok: true });
 }

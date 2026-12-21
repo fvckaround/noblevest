@@ -3,7 +3,7 @@ import User from "@/lib/models/User";
 import Withdrawal from "@/lib/models/Withdrawal";
 import Transaction from "@/lib/models/Transaction";
 import { createNotification } from "@/lib/notify";
-import { sendAdminAlert } from "@/lib/email";
+import { sendAdminAlert, sendNoticeEmail } from "@/lib/email";
 
 export async function GET() {
   const { user, error } = await requireUser();
@@ -27,6 +27,7 @@ export async function POST(req) {
   const w = await Withdrawal.create({ user: user._id, amount: amt, coin, address: address.trim() });
   await Transaction.create({ user: user._id, type: "withdrawal", amount: amt, status: "pending", description: `Withdrawal to ${coin} wallet`, ref: String(w._id) });
   await createNotification(user._id, "Withdrawal requested", `Your $${amt.toFixed(2)} withdrawal is pending approval.`, "info");
-  sendAdminAlert("New withdrawal request", `<p><b>${user.fullName}</b> (${user.email}) requested a withdrawal of <b>$${amt.toFixed(2)}</b> in ${coin}.<br/>Address: <code>${address.trim()}</code></p>`, "/admin/withdrawals");
+  await sendNoticeEmail(user.email, user.fullName, "Withdrawal request received - pending", `Your withdrawal request of <b>$${amt.toFixed(2)}</b> in ${coin} was received and is pending approval. The amount is held until it is processed.`);
+  await sendAdminAlert("New withdrawal request", `<p><b>${user.fullName}</b> (${user.email}) requested a withdrawal of <b>$${amt.toFixed(2)}</b> in ${coin}.<br/>Address: <code>${address.trim()}</code></p>`, "/admin/withdrawals");
   return json({ ok: true, withdrawal: w });
 }

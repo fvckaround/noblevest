@@ -3,7 +3,7 @@ import Deposit from "@/lib/models/Deposit";
 import Wallet from "@/lib/models/Wallet";
 import Transaction from "@/lib/models/Transaction";
 import { createNotification } from "@/lib/notify";
-import { sendAdminAlert } from "@/lib/email";
+import { sendAdminAlert, sendNoticeEmail } from "@/lib/email";
 
 export async function GET() {
   const { user, error } = await requireUser();
@@ -31,6 +31,7 @@ export async function POST(req) {
   });
   await Transaction.create({ user: user._id, type: "deposit", amount: amt, status: "pending", description: `Deposit via ${wallet.coin}`, ref: String(dep._id) });
   await createNotification(user._id, "Deposit submitted", `Your $${amt.toFixed(2)} ${wallet.coin} deposit is awaiting confirmation.`, "info");
-  sendAdminAlert("New deposit request", `<p><b>${user.fullName}</b> (${user.email}) submitted a deposit of <b>$${amt.toFixed(2)}</b> via ${wallet.coin}.</p>`, "/admin/deposits");
+  await sendNoticeEmail(user.email, user.fullName, "Deposit received - pending approval", `We received your deposit request of <b>$${amt.toFixed(2)}</b> via ${wallet.coin}. It is pending confirmation and will be credited once approved.`);
+  await sendAdminAlert("New deposit request", `<p><b>${user.fullName}</b> (${user.email}) submitted a deposit of <b>$${amt.toFixed(2)}</b> via ${wallet.coin}.</p>`, "/admin/deposits");
   return json({ ok: true, deposit: dep });
 }

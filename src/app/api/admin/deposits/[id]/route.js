@@ -33,12 +33,12 @@ export async function PATCH(req, { params }) {
         await User.updateOne({ _id: referrer._id }, { $inc: { balance: bonus, referralEarnings: bonus } });
         await Transaction.create({ user: referrer._id, type: "referral", amount: bonus, status: "completed", description: `${REFERRAL_PERCENT}% referral bonus from ${user.fullName}`, ref: String(dep._id) });
         await createNotification(referrer._id, "Referral bonus", `You earned $${bonus.toFixed(2)} from ${user.fullName}'s first deposit.`, "success");
-        sendReferralBonusEmail(referrer.email, referrer.fullName, bonus, user.fullName);
+        await sendReferralBonusEmail(referrer.email, referrer.fullName, bonus, user.fullName);
       }
     }
   } else if (user) {
     await createNotification(user._id, "Deposit rejected", note || "Your deposit could not be confirmed.", "warning");
   }
-  if (user) sendDepositStatusEmail(user.email, user.fullName, dep, status);
+  if (user) await sendDepositStatusEmail(user.email, user.fullName, dep, status);
   return json({ ok: true });
 }
