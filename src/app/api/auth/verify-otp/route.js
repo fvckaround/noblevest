@@ -23,7 +23,7 @@ export async function POST(req) {
 
     if (firstTime) {
       await sendWelcomeEmail(user.email, user.fullName);
-      await sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just verified their account.${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
+      await sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just verified their account.<br/>Country: <b>${user.country || "-"}</b><br/>Phone: <b>${user.phone || "-"}</b>${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
       await notifyReferrerOfSignup(user);
       await createNotification(user._id, "Welcome to NobleVest", "Your account is ready. Make your first deposit to get started.", "success");
     }

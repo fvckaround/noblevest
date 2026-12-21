@@ -1,7 +1,12 @@
 import { Resend } from "resend";
 
 const APP = () => process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-const FROM = () => `NobleVest <${process.env.RESEND_FROM || "onboarding@resend.dev"}>`;
+// Accepts "support@domain.com", "NobleVest <support@domain.com>", with or without quotes/spaces
+const FROM = () => {
+  const raw = String(process.env.RESEND_FROM || "").replace(/["']/g, "").trim();
+  const m = raw.match(/[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+/);
+  return `NobleVest <${m ? m[0] : "onboarding@resend.dev"}>`;
+};
 
 export async function sendEmail({ to, subject, html }) {
   try {

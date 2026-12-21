@@ -5,11 +5,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import AuthShell from "@/components/ui/AuthShell";
 import Alert from "@/components/ui/Alert";
 import { api } from "@/lib/client";
+import { COUNTRIES } from "@/lib/countries";
 
 function SignupForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const [form, setForm] = useState({ fullName: "", email: "", password: "", confirmPassword: "", referralCode: params.get("ref") || "" });
+  const [form, setForm] = useState({ fullName: "", email: "", country: "", phone: "", password: "", confirmPassword: "", referralCode: params.get("ref") || "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
@@ -34,6 +35,15 @@ function SignupForm() {
         <Alert>{error}</Alert>
         <div><label className="label">Full name</label><input required className="input" value={form.fullName} onChange={set("fullName")} /></div>
         <div><label className="label">Email</label><input type="email" required className="input" value={form.email} onChange={set("email")} /></div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div><label className="label">Country</label>
+            <select required className="input" value={form.country} onChange={set("country")}>
+              <option value="">Select country</option>
+              {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+          <div><label className="label">Phone number</label><input type="tel" required className="input" placeholder="+44 7947 173257" value={form.phone} onChange={set("phone")} /></div>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label className="label">Password</label><input type="password" required minLength={6} className="input" value={form.password} onChange={set("password")} /></div>
           <div><label className="label">Confirm password</label><input type="password" required className="input" value={form.confirmPassword} onChange={set("confirmPassword")} /></div>

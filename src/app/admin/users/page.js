@@ -29,9 +29,11 @@ export default function UsersPage() {
       <DataTable
         loading={loading}
         rows={data?.users || []}
-        searchKeys={["fullName", "email", "referralCode", "referredBy"]}
+        searchKeys={["fullName", "email", "phone", "country", "referralCode", "referredBy"]}
         columns={[
           { label: "User", render: (u) => <div><p className="font-semibold">{u.fullName}</p><p className="text-xs text-slate-500">{u.email}</p></div> },
+          { label: "Country", render: (u) => u.country || "-" },
+          { label: "Phone", render: (u) => <span className="whitespace-nowrap">{u.phone || "-"}</span> },
           { label: "Referral code", render: (u) => <span className="font-mono text-xs">{u.referralCode || "-"}</span> },
           { label: "Referred by", render: (u) => <span className="font-mono text-xs">{u.referredBy || "-"}</span> },
           { label: "Balance", render: (u) => <b>{money(u.balance)}</b> },

@@ -12,8 +12,11 @@ const REQUIRE_OTP = () => process.env.REQUIRE_OTP === "true";
 
 export async function POST(req) {
   try {
-    const { fullName, email, password, confirmPassword, referralCode } = await req.json();
+    const { fullName, email, password, confirmPassword, referralCode, country, phone } = await req.json();
     if (!fullName?.trim() || !email || !password) return fail("All fields are required");
+    if (!country?.trim()) return fail("Please select your country");
+    const phoneClean = String(phone || "").replace(/[\s()-]/g, "");
+    if (!/^\+?\d{7,15}$/.test(phoneClean)) return fail("Enter a valid phone number, e.g. +447947173257");
     if (password.length < 6) return fail("Password must be at least 6 characters");
     if (confirmPassword !== undefined && password !== confirmPassword) return fail("Passwords do not match");
     const e = email.toLowerCase().trim();
@@ -37,6 +40,8 @@ export async function POST(req) {
     let user = existing;
     if (existing) {
       existing.fullName = fullName.trim();
+      existing.country = country.trim();
+      existing.phone = phoneClean;
       existing.passwordHash = passwordHash;
       existing.otpCode = code;
       existing.otpExpires = otpExpires;
@@ -48,6 +53,8 @@ export async function POST(req) {
       while (await User.exists({ referralCode: refCode })) refCode = genRefCode();
       user = await User.create({
         fullName: fullName.trim(),
+        country: country.trim(),
+        phone: phoneClean,
         email: e,
         passwordHash,
         emailVerified: !otpOn,
@@ -65,7 +72,7 @@ export async function POST(req) {
 
     // OTP disabled: account is active immediately and the user is signed in
     await sendWelcomeEmail(user.email, user.fullName);
-    await sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just registered.${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
+    await sendAdminAlert("New user signup", `<p><b>${user.fullName}</b> (${user.email}) just registered.<br/>Country: <b>${user.country}</b><br/>Phone: <b>${user.phone}</b>${user.referredBy ? `<br/>Referred by code: <b>${user.referredBy}</b>` : ""}</p>`, "/admin/users");
     await notifyReferrerOfSignup(user);
     await createNotification(user._id, "Welcome to NobleVest", "Your account is ready. Make your first deposit to get started.", "success");
     const token = await signToken({ sub: String(user._id), email: user.email, role: "user" });
