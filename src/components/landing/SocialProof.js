@@ -49,7 +49,7 @@ export default function SocialProof() {
 
   if (!show || !current) return null;
   return (
-    <div className="pop-in notranslate fixed bottom-20 left-3 z-40 w-[calc(100%-6rem)] max-w-xs rounded-2xl border border-white/10 bg-ink-900/95 p-4 text-white shadow-2xl backdrop-blur sm:bottom-5 sm:left-5">
+    <div className="pop-in notranslate fixed bottom-24 left-3 z-40 w-[calc(100%-6rem)] max-w-xs rounded-2xl border border-white/10 bg-ink-900/95 p-4 text-white shadow-2xl backdrop-blur sm:bottom-24 sm:left-5">
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-800 text-blue-400"><TrendingUp size={20} /></span>
         <div className="min-w-0 flex-1">
