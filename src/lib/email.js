@@ -24,7 +24,7 @@ export async function sendEmail({ to, subject, html }) {
 
 export function layout(title, bodyHtml, cta) {
   const button = cta
-    ? `<p style="margin:28px 0 0"><a href="${cta.url.startsWith("http") ? cta.url : APP() + cta.url}" style="background:#2563eb;color:#03100b;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:10px;display:inline-block">${cta.label}</a></p>`
+    ? `<p style="margin:28px 0 0"><a href="${cta.url.startsWith("http") ? cta.url : APP() + cta.url}" style="background:#2563eb;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:10px;display:inline-block">${cta.label}</a></p>`
     : "";
   return `<!doctype html><html><body style="margin:0;background:#f1f5f4;font-family:Segoe UI,Arial,sans-serif;color:#1e293b">
   <div style="max-width:560px;margin:0 auto;padding:32px 16px">
