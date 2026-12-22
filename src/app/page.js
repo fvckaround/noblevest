@@ -9,6 +9,7 @@ import PlansSection from "@/components/landing/PlansSection";
 import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
+import Certificate from "@/components/landing/Certificate";
 import SocialProof from "@/components/landing/SocialProof";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ export default function Home() {
       <Testimonials />
       <FAQ />
       <CTA />
+      <Certificate />
       <SocialProof />
     </PublicShell>
   );
