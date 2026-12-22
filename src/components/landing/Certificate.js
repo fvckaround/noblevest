@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { BadgeCheck, FileText, Download, X } from "lucide-react";
 
 // Put your files in the /public folder:
-//   public/certificate.jpg   (or .png / .jpeg / .webp)  -> the certificate photo
+//   public/noblecert.png  or  public/certificate.jpg   (or .png / .jpeg / .webp)  -> the certificate photo
 //   public/certificate.pdf                              -> the PDF version
-const IMAGES = ["/certificate.jpg", "/certificate.png", "/certificate.jpeg", "/certificate.webp"];
+const IMAGES = ["/noblecert.png", "/certificate.jpg", "/certificate.png", "/certificate.jpeg", "/certificate.webp"];
 const PDF = "/certificate.pdf";
 
 export default function Certificate() {
