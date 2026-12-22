@@ -11,6 +11,7 @@ import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
 import About from "@/components/landing/About";
+import IntroVideo from "@/components/landing/IntroVideo";
 import Certificate from "@/components/landing/Certificate";
 import SocialProof from "@/components/landing/SocialProof";
 
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero />
       <CryptoPrices />
       <Stats />
+      <IntroVideo />
       <HowItWorks />
       <Security />
       <MoneyFeatures />
