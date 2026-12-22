@@ -5,14 +5,16 @@ import { BadgeCheck, FileText, Download, X } from "lucide-react";
 // Put your files in the /public folder:
 //   public/noblecert.png  or  public/certificate.jpg   (or .png / .jpeg / .webp)  -> the certificate photo
 //   public/certificate.pdf                              -> the PDF version
-const IMAGES = ["/noblecert.png", "/certificate.jpg", "/certificate.png", "/certificate.jpeg", "/certificate.webp"];
-const PDF = "/certificate.pdf";
+const NAMES = ["certificate", "certificates", "noblecert", "cert"];
+const EXTS = ["jpg", "png", "jpeg", "webp"];
+const IMAGES = NAMES.flatMap((n) => EXTS.map((e) => `/${n}.${e}`));
+const PDFS = NAMES.map((n) => `/${n}.pdf`);
 
 export default function Certificate() {
   const [open, setOpen] = useState(false);
   const [checked, setChecked] = useState(false);
   const [img, setImg] = useState("");
-  const [hasPdf, setHasPdf] = useState(false);
+  const [pdf, setPdf] = useState("");
 
   useEffect(() => {
     if (!open || checked) return;
@@ -24,10 +26,12 @@ export default function Certificate() {
           if (r.ok && (r.headers.get("content-type") || "").startsWith("image/")) { if (alive) setImg(src); break; }
         } catch {}
       }
-      try {
-        const r = await fetch(PDF, { method: "HEAD", cache: "no-store" });
-        if (alive && r.ok && (r.headers.get("content-type") || "").includes("pdf")) setHasPdf(true);
-      } catch {}
+      for (const src of PDFS) {
+        try {
+          const r = await fetch(src, { method: "HEAD", cache: "no-store" });
+          if (r.ok && (r.headers.get("content-type") || "").includes("pdf")) { if (alive) setPdf(src); break; }
+        } catch {}
+      }
       if (alive) setChecked(true);
     })();
     return () => { alive = false; };
@@ -65,15 +69,15 @@ export default function Certificate() {
             ) : img ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={img} alt="NobleVest company certificate" className="mx-auto h-auto w-full rounded-xl" />
-            ) : hasPdf ? (
-              <iframe src={PDF} title="Company certificate" className="h-[70vh] w-full rounded-xl border" />
+            ) : pdf ? (
+              <iframe src={pdf} title="Company certificate" className="h-[70vh] w-full rounded-xl border" />
             ) : (
               <p className="py-16 text-center text-sm text-slate-500">The certificate will be available here soon.</p>
             )}
-            {hasPdf && (
+            {pdf && (
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-                <a href={PDF} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2"><FileText size={18} /> Open PDF</a>
-                <a href={PDF} download="NobleVest-Certificate.pdf" className="btn-ghost inline-flex items-center gap-2"><Download size={18} /> Download</a>
+                <a href={pdf} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2"><FileText size={18} /> Open PDF</a>
+                <a href={pdf} download="NobleVest-Certificate.pdf" className="btn-ghost inline-flex items-center gap-2"><Download size={18} /> Download</a>
               </div>
             )}
           </div>
