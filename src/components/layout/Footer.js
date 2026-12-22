@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, MapPin } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
 const WA = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "447947173257").replace(/\D/g, "");
@@ -13,7 +13,10 @@ export default function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
             NobleVest is a modern crypto investment platform built on transparency, disciplined risk management and fast, reliable payouts.
           </p>
-          <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
+          <p className="mt-5 flex items-start gap-2 text-sm">
+            <MapPin size={16} className="mt-0.5 shrink-0 text-blue-400" /> <span>18 High Street, Buckingham, Buckinghamshire, MK18 1NT</span>
+          </p>
+          <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
             <MessageCircle size={16} /> WhatsApp: +{WA.replace(/^(\d{2})(\d{4})(\d+)$/, "$1 $2 $3")}
           </a>
         </div>

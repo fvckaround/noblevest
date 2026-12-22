@@ -5,6 +5,8 @@ import Stats from "@/components/landing/Stats";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Security from "@/components/landing/Security";
 import PlansSection from "@/components/landing/PlansSection";
+import PlanFinder from "@/components/landing/PlanFinder";
+import MoneyFeatures from "@/components/landing/MoneyFeatures";
 import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
@@ -21,7 +23,9 @@ export default function Home() {
       <Stats />
       <HowItWorks />
       <Security />
+      <MoneyFeatures />
       <PlansSection />
+      <PlanFinder />
       <Testimonials />
       <FAQ />
       <CTA />

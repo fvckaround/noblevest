@@ -16,6 +16,24 @@ const paragraphs = [
   "Noblevests investors are always happy with the stable result as it is our Company that demonstrates the highest income level and unfailing deposit accruals. Due to your investments our Company will be able to boost capacity and cover even more scopes of trade on the market. We raise our own income, which results in bringing profit to you.",
 ];
 
+const sections = [
+  ["Our Mission", ["Our mission is to provide a professional investment service that places transparency, accountability and informed decision-making at the centre of the client experience."]],
+  ["Our Vision", ["Our vision is to build NobleVests into a recognised digital-asset investment brand, committed to responsible business practices and long-term development."]],
+  ["Our Approach", [
+    "NobleVests uses documented investment policies, risk controls, transparent plan terms and appropriate asset-security arrangements.",
+    "We recognise that cryptocurrency markets can experience substantial volatility and that investors may lose some or all of their invested capital.",
+    "We therefore aim to communicate investment risks clearly rather than promise specific financial outcomes.",
+  ]],
+  ["Our Commitment", ["We aim to give clients clear information about the services offered, the risks involved, and the procedures for accessing account information and requesting withdrawals."]],
+];
+
+const services = [
+  "Bitcoin and other cryptocurrency investment plans.",
+  "Portfolio monitoring and transaction reporting.",
+  "Investment risk assessment and plan reviews.",
+  "Secure client account access and transaction history.",
+];
+
 export default function About({ standalone = false }) {
   return (
     <section id="about" className="bg-slate-50 py-20">
@@ -37,6 +55,21 @@ export default function About({ standalone = false }) {
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{d}</p>
             </div>
           ))}
+        </div>
+        <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
+          {sections.map(([h, ps]) => (
+            <div key={h} className="card p-7">
+              <h3 className="text-xl font-bold text-ink-900">{h}</h3>
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600">{ps.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}</div>
+            </div>
+          ))}
+          <div className="card p-7">
+            <h3 className="text-xl font-bold text-ink-900">Our Services</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              {services.map((t) => <li key={t} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />{t}</li>)}
+            </ul>
+            <p className="mt-4 border-t border-slate-200 pt-4 text-xs text-slate-500">Availability of each service depends on our operational arrangements.</p>
+          </div>
         </div>
       </div>
     </section>
