@@ -2,7 +2,6 @@ import PublicShell from "@/components/layout/PublicShell";
 import Hero from "@/components/landing/Hero";
 import CryptoPrices from "@/components/landing/CryptoPrices";
 import Stats from "@/components/landing/Stats";
-import About from "@/components/landing/About";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Security from "@/components/landing/Security";
 import PlansSection from "@/components/landing/PlansSection";
@@ -20,7 +19,6 @@ export default function Home() {
       <Hero />
       <CryptoPrices />
       <Stats />
-      <About />
       <HowItWorks />
       <Security />
       <PlansSection />

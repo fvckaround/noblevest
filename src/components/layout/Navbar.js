@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 
 const links = [
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/plans", label: "Plans" },
   { href: "/#how", label: "How it works" },
   { href: "/#faq", label: "FAQ" },

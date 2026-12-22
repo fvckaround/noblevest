@@ -16,14 +16,16 @@ const paragraphs = [
   "Noblevests investors are always happy with the stable result as it is our Company that demonstrates the highest income level and unfailing deposit accruals. Due to your investments our Company will be able to boost capacity and cover even more scopes of trade on the market. We raise our own income, which results in bringing profit to you.",
 ];
 
-export default function About() {
+export default function About({ standalone = false }) {
   return (
     <section id="about" className="bg-slate-50 py-20">
       <div className="mx-auto max-w-7xl px-5">
+        {!standalone && (
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold uppercase tracking-widest text-blue-600">About us</p>
           <h2 className="mt-3 text-3xl font-extrabold text-ink-900 sm:text-4xl">About NobleVests</h2>
         </div>
+        )}
         <div className="mx-auto mt-12 max-w-4xl space-y-5 text-center text-base leading-relaxed text-slate-700">
           {paragraphs.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
         </div>
