@@ -10,6 +10,7 @@ import MoneyFeatures from "@/components/landing/MoneyFeatures";
 import Testimonials from "@/components/landing/Testimonials";
 import FAQ from "@/components/landing/FAQ";
 import CTA from "@/components/landing/CTA";
+import About from "@/components/landing/About";
 import Certificate from "@/components/landing/Certificate";
 import SocialProof from "@/components/landing/SocialProof";
 
@@ -26,6 +27,7 @@ export default function Home() {
       <MoneyFeatures />
       <PlansSection />
       <PlanFinder />
+      <About />
       <Testimonials />
       <FAQ />
       <CTA />

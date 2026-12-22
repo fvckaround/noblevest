@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ShieldCheck, LineChart, Wallet, Headphones, Lock, Users } from "lucide-react";
 
 const features = [
@@ -56,6 +57,10 @@ export default function About({ standalone = false }) {
             </div>
           ))}
         </div>
+        {!standalone && (
+          <div className="mt-10 text-center"><Link href="/about" className="btn-primary inline-flex">Read more about us</Link></div>
+        )}
+        {standalone && (
         <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
           {sections.map(([h, ps]) => (
             <div key={h} className="card p-7">
@@ -71,6 +76,7 @@ export default function About({ standalone = false }) {
             <p className="mt-4 border-t border-slate-200 pt-4 text-xs text-slate-500">Availability of each service depends on our operational arrangements.</p>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
