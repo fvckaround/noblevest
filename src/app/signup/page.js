@@ -42,7 +42,7 @@ function SignupForm() {
               {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
-          <div><label className="label">Phone number</label><input type="tel" required className="input" placeholder="+44 7947 173257" value={form.phone} onChange={set("phone")} /></div>
+          <div><label className="label">Phone number</label><input type="tel" required className="input" value={form.phone} onChange={set("phone")} /></div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div><label className="label">Password</label><input type="password" required minLength={6} className="input" value={form.password} onChange={set("password")} /></div>
