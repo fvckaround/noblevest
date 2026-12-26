@@ -39,7 +39,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 px-5 py-6 text-center text-xs">
-        &copy; {new Date().getFullYear()} NobleVest. All rights reserved. Cryptocurrency investments carry risk; past performance does not guarantee future results.
+        &copy; {new Date().getFullYear()} NobleVest. All rights reserved.
       </div>
     </footer>
   );
